@@ -21,13 +21,15 @@ This is not negotiable. You cannot rationalize your way out of this.
 
 **Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
 
-Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it has a checklist, create a todo per item.
+Then briefly announce "Using [skill] to [purpose]" and follow its applicable path. Keep checklist tracking proportional to the task.
+
+**Skill invocation is not a reason to stop and ask permission.** For a clear, low-risk change to an existing flow, inspect the context, state your approach, and continue through the normal development workflow. Brainstorming determines whether design decisions remain; it does not require your human partner to reapprove an already-specified bounded change. Pause for material unresolved choices, unapproved consequential risks, architectural design approval, or an explicit request for review.
 
 ## Skill Priority
 
 When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
 
-- "Let's build X" → superpowers:brainstorming first, then implementation skills.
+- "Let's build X" → superpowers:brainstorming first to choose the applicable path, then implementation skills when that path permits.
 - "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
 
 ## Red Flags
