@@ -134,13 +134,36 @@ words. They can override it.
 | Size | The full description | Then |
 |------|----------------------|------|
 | A quick, clear task | the request itself | do it |
-| A small change | in chat | build it through the normal workflow |
+| A small change | in chat | state it, then build it through the normal workflow |
 | A project with a written design | a written design document | a full plan (for software: superpowers:writing-plans) |
+
+Classify from inspected scope and risk, not from file count or your
+familiarity with this kind of app.
+
+A small change carries no approval round. When the outcome is clear, the
+change is low-risk, and the remaining details have reasonable local
+defaults, say what you're doing and build it in the same turn. The
+description is for your human partner's information, not a gate. New
+files, a new helper, or a page assembled from existing components inside
+the requested scope don't make it a project.
 
 If it grows mid-task, stop, say so, and step up a size.
 
 If this is really several independent projects, say so, agree on an
 order, and brainstorm them one at a time.
+
+## When to Ask
+
+Ask when the answer would materially change scope, behavior, a public
+contract, data safety, or architecture. Name the unresolved decision and
+why the repo and the request can't settle it, ask about that issue, and
+wait for it. Ordinary local defaults you choose yourself, out loud.
+
+When requested data has no representation in the existing schema or API
+and they haven't specified or approved one, ask before you implement it.
+A field or contract they already specified is an instruction — use it. A
+property you invent is not a local default; it quietly drops the
+requirement instead of resolving it.
 
 ## The Written Design
 
@@ -177,8 +200,17 @@ round of questions the check produces. Without a subagent tool, read the
 document as that builder yourself.
 
 <HARD-GATE>
-Nothing gets built until your human partner approves the full
-description: in chat for a small change, the document for a project.
+A project doesn't get built until your human partner approves the written
+document. A small change carries no approval round: a clear, low-risk
+request to change something that already exists in this repo authorizes
+that change. Ask them about decisions they haven't made, not about whether
+you may do what they just asked for.
+
+Pause, at any size, before you expand scope, make a material unresolved
+choice, or take a high-impact action they haven't authorized — and honor
+an explicit request to review the approach before you edit. A checkpoint
+they already resolved doesn't need approving again.
+
 Building includes writing product code, scaffolding, installing
 dependencies, creating projects, and invoking an implementation skill.
 Reading and exploring are fine.
@@ -198,6 +230,10 @@ software, invoke superpowers:writing-plans and no other skill.
 |---------|---------|
 | "I'll offer options to save them effort" | Options steer. Ask them to describe it first. |
 | "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
+| "I loaded brainstorming, so I have to stop for approval" | Using the skill isn't an approval requirement. Pick the size from inspected scope and risk. |
+| "They specified the change, but haven't approved my restatement" | A clear, low-risk request authorizes the change it names. State it and build it. |
+| "A new helper or QA page means architecture" | Extending an existing flow is a small change, however many files it touches. |
+| "They asked for review, but the edit is obvious" | An explicit review checkpoint stays a gate. |
 | "I should explain the process first" | Ask your question. The process shows itself. |
 | "They said 'sounds good' to the idea" | Approval covers what you showed them. A description you haven't written isn't approved. |
 | "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |

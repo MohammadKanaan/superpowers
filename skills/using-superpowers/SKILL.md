@@ -23,7 +23,7 @@ This is not negotiable. You cannot rationalize your way out of this.
 
 Then briefly announce "Using [skill] to [purpose]" and follow its applicable path. Keep checklist tracking proportional to the task.
 
-**Skill invocation is not a reason to stop and ask permission.** For a clear, low-risk change to an existing flow, inspect the context, state your approach, and continue through the normal development workflow. Brainstorming determines whether design decisions remain; it does not require your human partner to reapprove an already-specified bounded change. Pause for material unresolved choices, unapproved consequential risks, architectural design approval, or an explicit request for review.
+**Skill invocation is not a reason to stop and ask permission.** For a clear, low-risk change to an existing flow, inspect the context, state your approach, and continue through the normal development workflow. Brainstorming determines whether design decisions remain; it does not require your human partner to reapprove an already-specified small change. Pause for material unresolved choices, unapproved consequential risks, project design approval, or an explicit request for review.
 
 ## Skill Priority
 
