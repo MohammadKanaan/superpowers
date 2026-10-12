@@ -45,23 +45,26 @@ stop and ask.
 ```dot
 digraph when_to_use {
     "Have implementation plan?" [shape=diamond];
-    "Stay in this session?" [shape=diamond];
+    "Tasks mostly independent?" [shape=diamond];
+    "Partner chose inline, or no subagent tool?" [shape=diamond];
     "subagent-driven-development" [shape=box];
     "executing-plans" [shape=box];
     "Manual execution or brainstorm first" [shape=box];
 
-    "Have implementation plan?" -> "Stay in this session?" [label="yes"];
+    "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
     "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
-    "Stay in this session?" -> "subagent-driven-development" [label="yes"];
-    "Stay in this session?" -> "executing-plans" [label="no - parallel session"];
+    "Tasks mostly independent?" -> "Partner chose inline, or no subagent tool?" [label="yes"];
+    "Tasks mostly independent?" -> "Manual execution or brainstorm first" [label="no - tightly coupled"];
+    "Partner chose inline, or no subagent tool?" -> "executing-plans" [label="yes"];
+    "Partner chose inline, or no subagent tool?" -> "subagent-driven-development" [label="no"];
 }
 ```
 
-**vs. Executing Plans (parallel session):**
-- Same session (no context switch)
-- One fresh implementer carries the plan (no pollution from your context)
-- You check plan compliance; one adversarial review at the end
-- Faster iteration (no human-in-loop while the plan runs)
+**vs. Executing Plans (inline):**
+- One fresh implementer carries the whole plan (no pollution from your context) instead of one context doing every task
+- You check every task against the plan yourself, then one adversarial review of the finished branch, instead of only a review at the end
+- Costs a fresh implementer context plus the adversarial reviewer; inline costs one context plus one final reviewer
+- Both run in this session, share the same plan workspace and ledger, and never pause between tasks
 
 ## The Process
 
@@ -138,7 +141,7 @@ sequences — the single most expensive failure observed. Track progress in
 a ledger file, not only in todos.
 
 - Each plan owns a workspace: at skill start, run this skill's
-  `scripts/sdd-workspace PLAN_FILE` — it prints the plan's git-ignored
+  `bash scripts/sdd-workspace PLAN_FILE` — it prints the plan's git-ignored
   directory (`<repo-root>/.superpowers/sdd/<plan-basename>/`), home to
   every artifact for THIS plan: ledger, briefs, reports, review packages.
   Another plan's directory is never yours to read or write.
@@ -266,7 +269,7 @@ and fix-round diffs need it.
 - **Requirements file.** A whole-plan dispatch hands over the plan file
   itself: it is the implementer's requirements, and it is the one case where
   a subagent reads the whole plan. A batch dispatch hands over a brief
-  instead — run this skill's `scripts/task-brief PLAN_FILE LO-HI`, which
+  instead — run this skill's `bash scripts/task-brief PLAN_FILE LO-HI`, which
   extracts that range's full text to a uniquely named file and prints the
   path, so the batch never sees tasks it does not own.
 - **Compose the dispatch** from: (1) one line on where this work fits in the
@@ -305,7 +308,7 @@ Template: [implementer-prompt.md](implementer-prompt.md)
 
 Implementer subagents report one of four statuses. Handle each appropriately:
 
-**DONE:** Generate the review package (`scripts/review-package PLAN_FILE BASE HEAD`,
+**DONE:** Generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD`,
 from this skill's directory — it prints the file path it wrote; BASE is the
 commit you recorded before dispatching, never `HEAD~1`, which silently drops
 all but the last commit), then run the plan check.
@@ -347,7 +350,7 @@ pre-flight table, and the rulings; you are the only participant who can say
 whether what landed is what was asked for. Read the review package with your
 own eyes — the implementer's report is a claim about the code, not evidence.
 
-Generate the package (`scripts/review-package PLAN_FILE BASE HEAD`) and read
+Generate the package (`bash scripts/review-package PLAN_FILE BASE HEAD`) and read
 the file it printed. It carries the commit list, the stat summary, and the
 full diff with context. For a large diff, read it in passes rather than
 skimming it in one.
@@ -420,7 +423,7 @@ contains the covering tests, the command run, and the output. Name the
 covering test files in the fix message — a one-line fix does not need the
 whole suite.
 
-**Then verify it yourself.** Run `scripts/review-package PLAN_FILE FIX_BASE HEAD`
+**Then verify it yourself.** Run `bash scripts/review-package PLAN_FILE FIX_BASE HEAD`
 where FIX_BASE is the head your last check saw, read the fix diff, and
 verdict each gap ADDRESSED or NOT ADDRESSED against the plan. Check the fix
 diff for collateral damage too — a fix that quietly rewrites an unrelated
@@ -473,7 +476,7 @@ This is the only independent review the work gets, and the first time
 anything other than the implementer and you has looked at the code. It is
 worth the most capable model available and a carefully built dispatch.
 
-Generate the whole-branch package: `scripts/review-package PLAN_FILE MERGE_BASE HEAD`
+Generate the whole-branch package: `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD`
 (MERGE_BASE = the commit the branch started from, e.g.
 `git merge-base main HEAD`). Dispatch
 [adversarial-reviewer-prompt.md](adversarial-reviewer-prompt.md) with the
@@ -492,7 +495,7 @@ If the review returns findings, dispatch ONE fix subagent with the complete
 findings list — not one fixer per finding. Per-finding fixers each rebuild
 context and re-run suites; a real session's final-review fix wave cost more
 than all its tasks combined. Then run exactly one scoped re-review of the
-fix wave (`scripts/review-package PLAN_FILE FIX_BASE HEAD` over the fix range,
+fix wave (`bash scripts/review-package PLAN_FILE FIX_BASE HEAD` over the fix range,
 [re-review-prompt.md](re-review-prompt.md)).
 
 Adjudicate any residual findings as in the fix loop's breaker: park with

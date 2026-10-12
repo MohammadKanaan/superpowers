@@ -237,7 +237,7 @@ Subagent (general-purpose):
 - `[MERGE_BASE_SHA]` — the commit the branch started from
   (`git merge-base main HEAD`)
 - `[HEAD_SHA]` — current branch head
-- `[DIFF_FILE]` — REQUIRED: the path `scripts/review-package PLAN MERGE_BASE HEAD`
+- `[DIFF_FILE]` — REQUIRED: the path `bash scripts/review-package PLAN MERGE_BASE HEAD`
   printed (the package never enters the controller's context)
 
 **Reviewer returns:** Attack Log, Spec Compliance verdict, Strengths,

@@ -205,7 +205,7 @@ Subagent (general-purpose):
 - `[MODEL]` — REQUIRED: implementer model per SKILL.md Model Selection,
   scaled to the largest task in the dispatch
 - `[PLAN_FILE or BRIEF_FILE]` — REQUIRED: the plan file for a whole-plan
-  dispatch; for a batch, the brief that `scripts/task-brief PLAN LO-HI`
+  dispatch; for a batch, the brief that `bash scripts/task-brief PLAN LO-HI`
   printed
 - `[TASK LIST]` — REQUIRED: exactly which tasks this implementer owns
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from the
