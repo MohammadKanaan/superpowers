@@ -19,8 +19,16 @@ hundred decisions they never mention the way they would have made them.
 Before you reply, ask yourself: what do I know about what they want, and
 why?
 
+When the request points at existing work (a repo, a file, a flow), read
+the relevant part before you answer. What you find there counts as
+knowing; ask only about what it couldn't settle.
+
 - **Everything that matters is in the request** ("make the icon cornflower
   blue"). This is a quick, clear task. Do it, and say what you did.
+- **The request names a change to existing work, and inspection settles
+  the rest.** This is a small change. Go to Size the Work.
+- **They're asking whether something can work.** The answer is the
+  output. Spike it (below).
 - **Something non-trivial is missing.** Start the conversation.
 
 ## Your First Message
@@ -80,9 +88,11 @@ time...", "If it could only do one of these well, which?", "What would
 make you wince if I got it wrong?" A guess they can correct ("I'm
 guessing this is because X keeps biting you?") often beats a question.
 
-**Offer recon.** Once you have a bit of grounding and looking would help,
-offer to go look: their codebase or project, their own files and data,
-or the web. Say what you'd look for. They decide whether you go.
+**Offer recon.** Reading what the request points at needs no offer.
+For anything wider, once you have a bit of grounding and looking would
+help, offer to go look: the rest of their codebase or project, their own
+files and data, or the web. Say what you'd look for. They decide whether
+you go.
 
 **Think wide privately.** Before you propose anything, come up with
 several ideas and drop the weak ones, including any that fight what
@@ -104,9 +114,16 @@ options, and throwaway prototypes they can click.
 **Spike to feel things out.** Agentic work is waterfall, but very, very
 fast. A quick throwaway build is often the cheapest way to learn what
 they want or whether something works. Offer one when it would help.
-When they just want to spike, get out of the way. Spikes get no tests
-or minimal ones, aren't bulletproof, and skip the plan, implementation,
-and review process. Bring what the spike taught you back into the
+When they just want to spike, get out of the way.
+
+A feasibility question authorizes ordinary investigation and local,
+disposable probes. Say what you'll try, and try it. Ask first before a
+probe with significant cost, external effects, or risk they haven't
+authorized. Report the answer as a recommendation.
+
+Spikes get no tests or minimal ones, aren't bulletproof, and skip the
+plan, implementation, and review process. Anything a spike builds stays
+labeled throwaway. Bring what the spike taught you back into the
 conversation.
 
 ## Play It Back
@@ -147,7 +164,21 @@ description is for your human partner's information, not a gate. New
 files, a new helper, or a page assembled from existing components inside
 the requested scope don't make it a project.
 
-If it grows mid-task, stop, say so, and step up a size.
+A small change, step by step:
+
+1. Read the existing flow and follow its conventions.
+2. If inspection turns up an unresolved choice, an unauthorized risk, or
+   a review they asked for, ask about that one issue (When to Ask) and
+   wait for its answer.
+3. Otherwise state the approach in a line or two and build it through
+   the normal workflow, TDD included. No plan document.
+4. Verify it, leave unrelated changes alone, and list follow-ups without
+   building them.
+
+If hidden complexity surfaces a consequential choice, explain that
+choice and pause the affected work; if it's really a project, step up a
+size. Routine implementation details and extra files inside the
+requested scope are not reasons to stop.
 
 If this is really several independent projects, say so, agree on an
 order, and brainstorm them one at a time.
@@ -164,6 +195,13 @@ and they haven't specified or approved one, ask before you implement it.
 A field or contract they already specified is an instruction — use it. A
 property you invent is not a local default; it quietly drops the
 requirement instead of resolving it.
+
+For example, they ask for the task picked by "Next step" to also show
+in "More to set up", and inspection finds a filter excluding it. Remove
+the exclusion through TDD; don't ask whether to make the inclusion they
+just asked for. If a seed request would mean inventing a field or
+resetting shared data, settle that contract or risk before the affected
+work.
 
 ## The Written Design
 
@@ -216,9 +254,10 @@ dependencies, creating projects, and invoking an implementation skill.
 Reading and exploring are fine.
 
 Two exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
-stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
+and the gate goes with it. A spike they asked for or agreed to may be
+built, within the probe limits above; it stays labeled throwaway, and
+keeping what it produced is a new request that comes back through this
+gate.
 
 After a project's document is approved, the next step is the plan. For
 software, invoke superpowers:writing-plans and no other skill.
@@ -233,6 +272,8 @@ software, invoke superpowers:writing-plans and no other skill.
 | "I loaded brainstorming, so I have to stop for approval" | Using the skill isn't an approval requirement. Pick the size from inspected scope and risk. |
 | "They specified the change, but haven't approved my restatement" | A clear, low-risk request authorizes the change it names. State it and build it. |
 | "A new helper or QA page means architecture" | Extending an existing flow is a small change, however many files it touches. |
+| "It's only a few lines, so I can decide the schema or reset shared data" | Small edits can carry contract or data risk. Settle those first. |
+| "I know this kind of app, so it's a small change" | Read this repo's flow. A new project has no existing flow to extend. |
 | "They asked for review, but the edit is obvious" | An explicit review checkpoint stays a gate. |
 | "I should explain the process first" | Ask your question. The process shows itself. |
 | "They said 'sounds good' to the idea" | Approval covers what you showed them. A description you haven't written isn't approved. |
