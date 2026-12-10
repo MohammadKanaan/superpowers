@@ -9,7 +9,11 @@ description: Use when creating new skills, editing existing skills, or verifying
 
 **Writing skills IS Test-Driven Development applied to process documentation.**
 
-**Personal skills live in your runtime's skills directory** (`~/.claude/skills/` on Claude Code) — see [codex-tools.md](../using-superpowers/references/codex-tools.md) or [gemini-tools.md](../using-superpowers/references/gemini-tools.md) for the path on those runtimes. Codex, Copilot CLI, and Gemini CLI all also recognize `~/.agents/skills/` as a cross-runtime alias.
+**Personal skills live in `~/.agents/skills/<skill-name>/`, on every runtime.** Create the skill folder there, never directly in a runtime's own skills directory. Codex, Copilot CLI, and Gemini CLI read `~/.agents/skills/` as is. On Claude Code, link each skill into `~/.claude/skills/` so it loads:
+
+```bash
+ln -s ../../.agents/skills/<skill-name> ~/.claude/skills/<skill-name>
+```
 
 You write test cases (pressure scenarios with subagents), watch them fail (baseline behavior), write the skill (documentation), watch tests pass (agents comply), and refactor (close loopholes).
 
@@ -73,7 +77,7 @@ API docs, syntax guides, tool documentation (office docs)
 
 
 ```
-skills/
+~/.agents/skills/
   skill-name/
     SKILL.md              # Main reference (required)
     supporting-file.*     # Only if needed
@@ -664,6 +668,7 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 - [ ] Supporting files only for tools or heavy reference
 
 **Deployment:**
+- [ ] Skill folder is in `~/.agents/skills/`, linked from `~/.claude/skills/` on Claude Code
 - [ ] Commit skill to git and push to your fork (if configured)
 - [ ] Consider contributing back via PR (if broadly useful)
 
